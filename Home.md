@@ -126,12 +126,20 @@ Since the GCC version is >= 5.0
 * `$ mkdir tensorflow-pkg`
 * `$ ./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
 # 6:Create virtualenv environment for tensorflow (Virtualenv location: ~/virtualenv/tensorflow)
-* $ mkdir -p ~/virtualenv/segmappyenv
-* $ virtualenv --system-site-packages ~/virtualenv/segmappyenv
-* $ source ~/virtualenv/segmappyenv/bin/activate
-or
-* $ virtualenv ~/segmappyenv
-* $ source ~/segmappyenv/bin/activate
-* (segmappyenv)$ pip install --upgrade pip
-* (segmappyenv)$ pip install catkin_pkg empy pyyaml
-* cd tensorflow-pkg && ls -al
+* `$ virtualenv ~/segmappyenv`
+* `$ source ~/segmappyenv/bin/activate`
+* `(segmappyenv)$ pip install --upgrade pip`
+* `(segmappyenv)$ pip install catkin_pkg empy pyyaml`
+* `mkdir tensorflow-pkg`
+* `./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
+we need to source environment again
+* `source ~/segmappyenv/bin/activate`
+* `cd tensorflow-pkg && ls -al`
+* `pip install setuptools==44.0.0`
+* `pip install tensorflow-1.8.0-cp27-cp27mu-linux_x86_64.whl`
+//pay attention on error when we import tensorflow from tf,
+* `ImportError: libcusolver.so.9.0: cannot open shared object file: No such file or directory`
+
+
+* `Failed to load the native TensorFlow runtime.`
+we can solve that error by `sudo ldconfig /usr/local/cuda-9.0/lib64`

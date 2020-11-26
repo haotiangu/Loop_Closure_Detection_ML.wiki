@@ -1,5 +1,5 @@
 Welcome to the Loop_Closure_Detection_ML wiki!
-This blog is about how to configure Environment on deep learning.We prepare to learn to close a loop. We will see what happens.
+This blog is about how to configure Environment on Ubuntu16.04 for deep learning.We prepare to learn to close a loop. We will see what happens.
 Environment configuration
 (Ubuntu16.04 + cuda + cudnn + nccl + tensorflow)
 

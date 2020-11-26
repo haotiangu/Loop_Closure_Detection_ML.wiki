@@ -76,7 +76,7 @@ And then Create symbolic link for NCCL header file.
 `sudo ln -s /usr/local/nccl-2.1/include/nccl.h /usr/include/nccl.h`
 And so far we complete all the package we need. Let's start to configure tensorflow1.8.0 by Pre-compilling from source.
 # 5:Configure Tensorflow from source:
-## Download bazel(version 0.10.0):
+## 5.1Download bazel(version 0.10.0):
 `cd ~/`
 `wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-installer-linux-x86_64.sh`
 `chmod +x bazel-0.10.0-installer-linux-x86_64.sh`
@@ -85,7 +85,7 @@ And so far we complete all the package we need. Let's start to configure tensorf
 Reload environment variables 
 `source ~/.bashrc`
 `sudo ldconfig`
-## Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
+## 5.2Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
 `cd ~/`
 `git clone https://github.com/tensorflow/tensorflow.git`
 `cd tensorflow`
@@ -119,3 +119,9 @@ Reload environment variables
 `Do you wish to build TensorFlow with MPI support? [y/N]: N`
 `Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default is -march=native]: -march=native`
 `Would you like to interactively configure ./WORKSPACE for Android builds? [y/N]: N`
+## 5.3Build TensorFlow with GPU support
+Since the GCC version is >= 5.0
+`bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`
+## 5.4Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)
+`$ mkdir tensorflow-pkg`
+`$ ./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`

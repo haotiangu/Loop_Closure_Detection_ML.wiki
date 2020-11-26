@@ -53,7 +53,7 @@ Declare environment variables
 `export PATH=$PATH:$CUDA_HOME/bin`
 `export LD_LIBRARY_PATH=/usr/local/cuda-8.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
 and then `source ~/.bashrc`
-# 3:set up cuDNN
+# 3:Install cuDNN
 If you want to use gpu to accelerate tensorflow, in addition to installing CUDA, cuDNN must also be installed. Like cuda, go to the official website of nvidia to download the cuDNN installation package. You could not download it directly. You need to register first, and then do a questionnaire, which is a little troublesome. I am following the version of cuDNN v7.0 Library for Linux.
 
 `tar -xvf cudnn-8.0-linux-x64-v5.1.tgz`

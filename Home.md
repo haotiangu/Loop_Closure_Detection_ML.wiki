@@ -16,7 +16,7 @@ Enter command line interface by typing `Ctrl-Alt+F1`
 `sudo ./NVIDIA-Linux-x86_64-375.20.run –no-opengl-files –no-x-check –no-nouveau-check`
 keep on typing no when confronting with yes or no choices.
 `sudo reboot`
-# 2： set up cuda
+# 2:set up cuda
 It is not necessary to downgrade the gcc version.
 Downgrade GCC version from 5 or higher to 4.8.
 check gcc version by typing `gcc --version`
@@ -53,7 +53,7 @@ Declare environment variables
 `export PATH=$PATH:$CUDA_HOME/bin`
 `export LD_LIBRARY_PATH=/usr/local/cuda-8.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
 and then `source ~/.bashrc`
-# 3: set up cuDNN
+# 3:set up cuDNN
 If you want to use gpu to accelerate tensorflow, in addition to installing CUDA, cuDNN must also be installed. Like cuda, go to the official website of nvidia to download the cuDNN installation package. You could not download it directly. You need to register first, and then do a questionnaire, which is a little troublesome. I am following the version of cuDNN v7.0 Library for Linux.
 
 `tar -xvf cudnn-8.0-linux-x64-v5.1.tgz`
@@ -63,7 +63,7 @@ The installation of cuDNN is relatively simple, after decompression, copy the co
 `sudo cp cuda/lib64/libcudnn* /usr/local/cuda/lib64/`
 `sudo chmod a+r /usr/local/cuda/include/cudnn.h`
 `sudo chmod a+r /usr/local/cuda/lib64/libcudnn*`
-# 4: install nccl
+# 4:install nccl
 Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/)for installation steps.[NCCL github](https://github.com/cupy/cupy-release-tools)has several open source nccl available which can not access from NVIDIA website.
 `tar -xvf nccl_2.1.15-1+cuda9.1_x86_64.txz`
 
@@ -74,3 +74,48 @@ Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-
 LD_LIBRARY_PATH=“/usr/local/nccl-2.1:/usr/local/cuda-9.1${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 And then Create symbolic link for NCCL header file.
 `sudo ln -s /usr/local/nccl-2.1/include/nccl.h /usr/include/nccl.h`
+And so far we complete all the package we need. Let's start to configure tensorflow1.8.0 by Pre-compilling from source.
+# 5:Configure Tensorflow from source:
+## Download bazel(version 0.10.0):
+`cd ~/`
+`wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-installer-linux-x86_64.sh`
+`chmod +x bazel-0.10.0-installer-linux-x86_64.sh`
+`./bazel-0.10.0-installer-linux-x86_64.sh --user`
+`echo 'export PATH="$PATH:$HOME/bin"' >> ~/.bashrc`
+Reload environment variables 
+`source ~/.bashrc`
+`sudo ldconfig`
+## Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
+`cd ~/`
+`git clone https://github.com/tensorflow/tensorflow.git`
+`cd tensorflow`
+`git pull`
+`git checkout r1.8`
+`./configure`
+
+`Please input the desired Python library path to use.  Default is [/usr/local/lib/python2.7/dist-packages] `
+`Do you wish to build TensorFlow with jemalloc as malloc support? [Y/n]: Y`
+`Do you wish to build TensorFlow with Google Cloud Platform support? [Y/n]: Y`
+`Do you wish to build TensorFlow with Hadoop File System support? [Y/n]: Y`
+`Do you wish to build TensorFlow with Amazon S3 File System support? [Y/n]: Y`
+`Do you wish to build TensorFlow with Apache Kafka Platform support? [Y/n]: Y`
+`Do you wish to build TensorFlow with XLA JIT support? [y/N]: N`
+`Do you wish to build TensorFlow with GDR support? [y/N]: N`
+`Do you wish to build TensorFlow with VERBS support? [y/N]: N`
+`Do you wish to build TensorFlow with OpenCL SYCL support? [y/N]: N`
+`Do you wish to build TensorFlow with CUDA support? [y/N]: Y`
+`Please specify the CUDA SDK version you want to use, e.g. 7.0. [Leave empty to default to CUDA 9.0]: 9.1`
+`Please specify the location where CUDA 9.1 toolkit is installed. Refer to README.md for more details. [Default is /usr/local/cuda]: /usr/local/cuda-9.1`
+`Please specify the cuDNN version you want to use. [Leave empty to default to cuDNN 7.0]: 7.1.3`
+`Please specify the location where cuDNN 7 library is installed. Refer to README.md for more details. [Default is /usr/local/cuda-9.1]:/usr/lib/x86_64-linux-gnu`
+`Do you wish to build TensorFlow with TensorRT support? [y/N]: N`
+`Please specify the NCCL version you want to use. [Leave empty to default to NCCL 1.3]:2.1.15`
+`Please specify the location where NCCL 2 library is installed. Refer to README.md for more details. [Default is /usr/local/cuda-9.1]: /usr/local/nccl-2.1`
+`Please specify a list of comma-separated Cuda compute capabilities you want to build with.`
+`You can find the compute capability of your device at: https://developer.nvidia.com/cuda-gpus.`
+`Please note that each additional compute capability significantly increases your build time and binary size. [Default is: 3.7,3.7]3.7`
+`Do you want to use clang as CUDA compiler? [y/N]: N`
+`Please specify which gcc should be used by nvcc as the host compiler. [Default is /usr/bin/gcc]: /usr/bin/gcc`
+`Do you wish to build TensorFlow with MPI support? [y/N]: N`
+`Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default is -march=native]: -march=native`
+`Would you like to interactively configure ./WORKSPACE for Android builds? [y/N]: N`

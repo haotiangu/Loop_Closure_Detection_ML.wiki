@@ -66,7 +66,7 @@ Declare environment variables
 `export LD_LIBRARY_PATH=/usr/local/cuda-8.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
 
 and then `source ~/.bashrc`
-# 3:Install cuDNN
+# 3: Install cuDNN
 If you want to use gpu to accelerate tensorflow, in addition to installing CUDA, cuDNN must also be installed. Like cuda, go to the official website of nvidia to download the cuDNN installation package. You could not download it directly. You need to register first, and then do a questionnaire, which is a little troublesome. I am following the version of cuDNN v7.0 Library for Linux.
 
 `tar -xvf cudnn-8.0-linux-x64-v5.1.tgz`
@@ -79,20 +79,26 @@ The installation of cuDNN is relatively simple, after decompression, copy the co
 `sudo chmod a+r /usr/local/cuda/include/cudnn.h`
 
 `sudo chmod a+r /usr/local/cuda/lib64/libcudnn*`
-# 4:Install nccl
-Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/)for installation steps.[NCCL github](https://github.com/cupy/cupy-release-tools)has several open source nccl available which can not access from NVIDIA website.
+# 4: Install nccl
+Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/) for installation steps.Download NCCL source package from[NCCL github](https://github.com/cupy/cupy-release-tools), which has several open source nccl available which can not access from NVIDIA website.And put into the installer directory.
+## 4.1: Extract the tar file
 `tar -xvf nccl_2.1.15-1+cuda9.1_x86_64.txz`
+## 4.2: Copy the extracted directory to /usr/local
 
-`$ sudo mkdir -p /usr/local/nccl-2.1`
-`$ sudo cp -vRf nccl_2.1.15-1+cuda9.1_x86_64/* /usr/local/nccl-2.1`
-
+`$ sudo mkdir -p /usr/local/nccl-2.2`
+`$ sudo cp -vRf nccl_2.1.15-1+cuda9.1_x86_64/* /usr/local/nccl-2.2`
+## 4.3: Add NCCL library into LD_LIBRARY_PATH
 `sudo gedit ~/.profile` 
+
+...
 LD_LIBRARY_PATH=“/usr/local/nccl-2.1:/usr/local/cuda-9.1${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
-And then Create symbolic link for NCCL header file.
+...
+
+## 4.4: And then Create symbolic link for NCCL header file
 `sudo ln -s /usr/local/nccl-2.1/include/nccl.h /usr/include/nccl.h`
 And so far we complete all the package we need. Let's start to configure tensorflow1.8.0 by Pre-compilling from source.
-# 5:Configure Tensorflow from source:
-## 5.1:Download bazel(version 0.10.0):
+# 5: Configure Tensorflow from source:
+## 5.1: Download bazel(version 0.10.0):
 `cd ~/`
 `wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-installer-linux-x86_64.sh`
 `chmod +x bazel-0.10.0-installer-linux-x86_64.sh`
@@ -101,7 +107,7 @@ And so far we complete all the package we need. Let's start to configure tensorf
 Reload environment variables 
 `source ~/.bashrc`
 `sudo ldconfig`
-## 5.2:Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
+## 5.2: Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
 * `cd ~/`
 * `git clone https://github.com/tensorflow/tensorflow.git`
 * `cd tensorflow`
@@ -161,7 +167,7 @@ Reload environment variables
 
 `Would you like to interactively configure ./WORKSPACE for Android builds? [y/N]: N`
 
-## 5.3:Build TensorFlow with GPU support
+## 5.3: Build TensorFlow with GPU support
 
 Since the GCC version is >= 5.0
 `bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`

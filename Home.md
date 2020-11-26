@@ -12,19 +12,28 @@ Nvidia_Linux_x86_64-450.80.02 Check matched nvidia through accessing [this link.
 
 # 1:Set up nvidia-450.80.02
 Enter command line interface by typing `Ctrl-Alt+F1`
+
 `sudo chmod a+x NVIDIA-Linux-x86_64-375.20.run`
+
 `sudo ./NVIDIA-Linux-x86_64-375.20.run –no-opengl-files –no-x-check –no-nouveau-check`
+
 keep on typing no when confronting with yes or no choices.
 `sudo reboot`
 # 2:Set up cuda
 It is not necessary to downgrade the gcc version.
 Downgrade GCC version from 5 or higher to 4.8.
 check gcc version by typing `gcc --version`
+
 `cd /usr/bin`
+
 `sudo rm gcc`
+
 `sudo ln -s gcc-5 gcc`
+
 `sudo rm g++`
+
 `sudo ln -s g++-5 g++`
+
 then check gcc version again
 start to set up cuda and configure environment
 `sudo ./cuda_8.0.44_linux.run` replace older one with your cuda version.
@@ -49,9 +58,13 @@ Keep on typing enter key.
 
 Declare environment variables
 `sudo getit ~/.bashrc`
+
 `export CUDA_HOME=/usr/local/cuda`
+
 `export PATH=$PATH:$CUDA_HOME/bin`
+
 `export LD_LIBRARY_PATH=/usr/local/cuda-8.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
+
 and then `source ~/.bashrc`
 # 3:Install cuDNN
 If you want to use gpu to accelerate tensorflow, in addition to installing CUDA, cuDNN must also be installed. Like cuda, go to the official website of nvidia to download the cuDNN installation package. You could not download it directly. You need to register first, and then do a questionnaire, which is a little troublesome. I am following the version of cuDNN v7.0 Library for Linux.
@@ -60,8 +73,11 @@ If you want to use gpu to accelerate tensorflow, in addition to installing CUDA,
 
 The installation of cuDNN is relatively simple, after decompression, copy the corresponding files to the corresponding CUDA directory.
 `sudo cp cuda/include/cudnn.h /usr/local/cuda/include/`
+
 `sudo cp cuda/lib64/libcudnn* /usr/local/cuda/lib64/`
+
 `sudo chmod a+r /usr/local/cuda/include/cudnn.h`
+
 `sudo chmod a+r /usr/local/cuda/lib64/libcudnn*`
 # 4:Install nccl
 Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/)for installation steps.[NCCL github](https://github.com/cupy/cupy-release-tools)has several open source nccl available which can not access from NVIDIA website.
@@ -86,12 +102,12 @@ Reload environment variables
 `source ~/.bashrc`
 `sudo ldconfig`
 ## 5.2:Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
-`cd ~/`
-`git clone https://github.com/tensorflow/tensorflow.git`
-`cd tensorflow`
-`git pull`
-`git checkout r1.8`
-`./configure`
+* `cd ~/`
+* `git clone https://github.com/tensorflow/tensorflow.git`
+* `cd tensorflow`
+* `git pull`
+* `git checkout r1.8`
+* `./configure`
 
 `Please input the desired Python library path to use.  Default is [/usr/local/lib/python2.7/dist-packages] `
 
@@ -120,6 +136,7 @@ Reload environment variables
 `Please specify the location where CUDA 9.1 toolkit is installed. Refer to README.md for more details. [Default is /usr/local/cuda]: /usr/local/cuda-9.1`
 
 `Please specify the cuDNN version you want to use. [Leave empty to default to cuDNN 7.0]: 7.1.3`
+
 `Please specify the location where cuDNN 7 library is installed. Refer to README.md for more details. [Default is /usr/local/cuda-9.1]:/usr/lib/x86_64-linux-gnu`
 
 `Do you wish to build TensorFlow with TensorRT support? [y/N]: N`
@@ -158,11 +175,13 @@ Since the GCC version is >= 5.0
 * `(segmappyenv)$ pip install catkin_pkg empy pyyaml`
 * `mkdir tensorflow-pkg`
 * `./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
+
 we need to source environment again
 * `source ~/segmappyenv/bin/activate`
 * `cd tensorflow-pkg && ls -al`
 * `pip install setuptools==44.0.0`
 * `pip install tensorflow-1.8.0-cp27-cp27mu-linux_x86_64.whl`
+
 //pay attention on error when we import tensorflow from tf,
 * `ImportError: libcusolver.so.9.0: cannot open shared object file: No such file or directory`
 

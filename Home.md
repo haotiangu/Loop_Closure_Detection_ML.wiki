@@ -123,6 +123,5 @@ Reload environment variables
 Since the GCC version is >= 5.0
 `bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`
 ## 5.4Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)
-`$ mkdir tensorflow-pkg`
-`$ ./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
-***
+ `$ mkdir tensorflow-pkg`
+ `$ ./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`

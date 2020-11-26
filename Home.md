@@ -194,3 +194,8 @@ we need to source environment again
 
 * `Failed to load the native TensorFlow runtime.`
 we can solve that error by `sudo ldconfig /usr/local/cuda-9.0/lib64`
+
+
+_REFERENCE_
+[install reference link1](https://tech.amikelive.com/node-746/guide-installing-tensor-flow-1-8-with-gpu-support-against-cuda-9-1-and-cudnn-7-1-on-ubuntu-16-04/)
+[install reference link2](https://medium.com/@Oysiyl/install-tensorflow-1-8-0-with-gpu-from-source-on-ubuntu-18-04-bionic-beaver-35cfa9df3600)

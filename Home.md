@@ -10,7 +10,7 @@ Nvidia_Linux_x86_64-450.80.02 Check matched nvidia through accessing [this link.
 * Bazel0.10.0
 * Nccl2.2
 
-# 1:Set up nvidia-450.80.02
+# 1: Set up nvidia-450.80.02
 Enter command line interface by typing `Ctrl-Alt+F1`
 
 `sudo chmod a+x NVIDIA-Linux-x86_64-375.20.run`
@@ -19,7 +19,7 @@ Enter command line interface by typing `Ctrl-Alt+F1`
 
 keep on typing no when confronting with yes or no choices.
 `sudo reboot`
-# 2:Set up cuda
+# 2: Set up cuda
 It is not necessary to downgrade the gcc version.
 Downgrade GCC version from 5 or higher to 4.8.
 check gcc version by typing `gcc --version`
@@ -171,10 +171,10 @@ Reload environment variables
 
 Since the GCC version is >= 5.0
 `bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`
-## 5.4:Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)
+## 5.4: Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)
 * `$ mkdir tensorflow-pkg`
 * `$ ./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
-# 6:Create virtualenv environment for tensorflow (Virtualenv location: ~/virtualenv/tensorflow)
+# 6: Create virtualenv environment for tensorflow (Virtualenv location: ~/virtualenv/tensorflow)
 * `$ virtualenv ~/segmappyenv`
 * `$ source ~/segmappyenv/bin/activate`
 * `(segmappyenv)$ pip install --upgrade pip`

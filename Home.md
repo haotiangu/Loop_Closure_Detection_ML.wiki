@@ -95,18 +95,29 @@ LD_LIBRARY_PATH=“/usr/local/nccl-2.1:/usr/local/cuda-9.1${LD_LIBRARY_PATH:+:${
 ...
 
 ## 4.4: And then Create symbolic link for NCCL header file
+
 `sudo ln -s /usr/local/nccl-2.1/include/nccl.h /usr/include/nccl.h`
+
 And so far we complete all the package we need. Let's start to configure tensorflow1.8.0 by Pre-compilling from source.
 # 5: Configure Tensorflow from source:
 ## 5.1: Download bazel(version 0.10.0):
-`cd ~/`
-`wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-installer-linux-x86_64.sh`
-`chmod +x bazel-0.10.0-installer-linux-x86_64.sh`
-`./bazel-0.10.0-installer-linux-x86_64.sh --user`
-`echo 'export PATH="$PATH:$HOME/bin"' >> ~/.bashrc`
+
+* `cd ~/`
+
+* `wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-installer-linux-x86_64.sh`
+
+* `chmod +x bazel-0.10.0-installer-linux-x86_64.sh`
+
+* `./bazel-0.10.0-installer-linux-x86_64.sh --user`
+
+* `echo 'export PATH="$PATH:$HOME/bin"' >> ~/.bashrc`
+
 Reload environment variables 
-`source ~/.bashrc`
-`sudo ldconfig`
+
+* `source ~/.bashrc`
+
+* `sudo ldconfig`
+
 ## 5.2: Start the process of building TensorFlow by downloading latest tensorflow 1.8.0.
 * `cd ~/`
 * `git clone https://github.com/tensorflow/tensorflow.git`
@@ -172,10 +183,16 @@ Reload environment variables
 Since the GCC version is >= 5.0
 `bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`
 
-`bazel build --config=opt --config=cuda --config=mkl --config=monolithic --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" --define framework_shared_object=true\`
+`bazel build --config=opt --config=cuda --config=mkl --config=monolithic --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" --define 
+
+framework_shared_object=true\`
+
                 `//tensorflow/tools/pip_package:build_pip_package`
+
                 `//tensorflow:libtensorflow_cc.so \`
+
                 `//tensorflow:libtensorflow_framework.so \`
+
                 `//tensorflow:install_headers`
 
 ## 5.4: Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)

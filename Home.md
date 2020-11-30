@@ -5,7 +5,7 @@ Environment configuration
 
 Nvidia_Linux_x86_64-450.80.02 Check matched nvidia through accessing [this link.](https://www.nvidia.com/Download/index.aspx?lang=en-us)
 * cuda9.0
-* gcc-4.8
+* gcc-5.4
 * cudnn7.0
 * Bazel0.10.0
 * Nccl2.2

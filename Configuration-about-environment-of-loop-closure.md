@@ -181,19 +181,25 @@ Reload environment variables
 ## 5.3: Build TensorFlow with GPU support
 
 Since the GCC version is >= 5.0
-`bazel build --config=opt --config=cuda --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" //tensorflow/tools/pip_package:build_pip_package --config=mkl --config=monolithic --local_resources 2048,.5,1.0`
+`bazel build --config=opt --define framework_shared_object=true tensorflow:libtensorflow_cc.so`
 
-`bazel build --config=opt --config=cuda --config=mkl --config=monolithic --cxxopt="-D_GLIBCXX_USE_CXX11_ABI=0" --define 
+## 5.4: Configure other environment
+`sudo apt-get install autoconf automake libtool`
+`git clone https://github.com/doxygen/doxygen.git`
+`cd doxygen`
+`mkdir build`
+`cd build`
+`cmake ..`
+`make -j4`
+`sudo make install`
 
-framework_shared_object=true\`
+## 5.5: Install Protocal Buffers-3.5
+http:://github.com/protocolbuffers/protobuf/tag/v3.5.0
 
-                `//tensorflow/tools/pip_package:build_pip_package`
-
-                `//tensorflow:libtensorflow_cc.so \`
-
-                `//tensorflow:libtensorflow_framework.so \`
-
-                `//tensorflow:install_headers`
+`./configure`
+`make`
+`make install`
+`protoc --version`
 
 ## 5.4: Create the .whl file from the bazel build (We create a directory named tensorflow-pkg)
 * `$ mkdir tensorflow-pkg`
@@ -205,12 +211,27 @@ framework_shared_object=true\`
 * `(segmappyenv)$ pip install catkin_pkg empy pyyaml`
 * `mkdir tensorflow-pkg`
 * `./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
+## 6.1: 
+Compiling tensorflow_ros_cpp
+`cd ~/segmap_ws`
+`catkin build tensorflow_ros_cpp`
+
+If the error is about failure of finding path of tensorflow
+
+`set(TF_BAZEL_LIBRARY “CATKIN_DEVEL_PREFIX/…/libtensorflow_cc.so” CACHE STRING “Path to the bazel-compiled Tensorflow C++ library”)`
+`set(TF_BAZEL_SRC_DIR “${CATKIN_DEVEL_PREFIX}/…/tensorflow-include-base” CACHE STRING “Path to the Tensorflow sources directory”)`
+
+`set(TF_BAZEL_LIBRARY “/home/ubuntu/tensorflow-r1.8/bazel-bin/tensorflow/libtensorflow_cc.so” CACHE STRING “Path to the bazel-compiled Tensorflow C++ library”)`
+`set(TF_BAZEL_SRC_DIR “/home/ubuntu/tensorflow-r1.8” CACHE STRING “Path to the Tensorflow sources directory”)`
 
 we need to source environment again
 * `source ~/segmappyenv/bin/activate`
 * `cd tensorflow-pkg && ls -al`
 * `pip install setuptools==44.0.0`
 * `pip install tensorflow-1.8.0-cp27-cp27mu-linux_x86_64.whl`
+
+## 6.2:
+copy ~/tensorflow/bazel-bin/tensorflow/libtensorflow_framework.so to ~/segmap_ws/devel/lib
 
 //pay attention on error when we import tensorflow from tf,
 * `ImportError: libcusolver.so.9.0: cannot open shared object file: No such file or directory`

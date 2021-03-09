@@ -209,6 +209,14 @@ http:://github.com/protocolbuffers/protobuf/tag/v3.5.0
 * `$ source ~/segmappyenv/bin/activate`
 * `(segmappyenv)$ pip install --upgrade pip`
 * `(segmappyenv)$ pip install catkin_pkg empy pyyaml`
+
+
+* `source ~/segmappyenv/bin/activate`
+* `cd tensorflow-pkg && ls -al`
+* `pip install setuptools==44.0.0`
+* `pip install tensorflow-1.8.0-cp27-cp27mu-linux_x86_64.whl`
+
+
 * `mkdir tensorflow-pkg`
 * `./bazel-bin/tensorflow/tools/pip_package/build_pip_package tensorflow-pkg`
 ## 6.1: 
@@ -220,9 +228,10 @@ If the error is about failure of finding path of tensorflow
 
 #`set(TF_BAZEL_LIBRARY “CATKIN_DEVEL_PREFIX/…/libtensorflow_cc.so” CACHE STRING “Path to the bazel-compiled Tensorflow C++ library”)`
 #`set(TF_BAZEL_SRC_DIR “${CATKIN_DEVEL_PREFIX}/…/tensorflow-include-base” CACHE STRING “Path to the Tensorflow sources directory”)`
+Change compliling path in CMakeLists.txt in tensorflow_ros_cpp package. The sample is lised below.
+set(TF_BAZEL_LIBRARY "/home/haotian/installers/tensorflow/tensorflow-1.8.0/bazel-bin/tensorflow/libtensorflow_cc.so" CACHE STRING "Path to the bazel-compiled Tensorflow C++ library")
+set(TF_BAZEL_SRC_DIR "/home/haotian/installers/tensorflow/tensorflow-1.8.0" CACHE STRING "Path to the Tensorflow sources directory")
 
-#`set(TF_BAZEL_LIBRARY “/home/ubuntu/tensorflow-r1.8/bazel-bin/tensorflow/libtensorflow_cc.so” CACHE STRING “Path to the bazel-compiled Tensorflow C++ library”)`
-#`set(TF_BAZEL_SRC_DIR “/home/ubuntu/tensorflow-r1.8” CACHE STRING “Path to the Tensorflow sources directory”)`
 
 we need to source environment again
 * `source ~/segmappyenv/bin/activate`

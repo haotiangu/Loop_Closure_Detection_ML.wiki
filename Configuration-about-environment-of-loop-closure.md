@@ -229,8 +229,8 @@ If the error is about failure of finding path of tensorflow
 #`set(TF_BAZEL_LIBRARY “CATKIN_DEVEL_PREFIX/…/libtensorflow_cc.so” CACHE STRING “Path to the bazel-compiled Tensorflow C++ library”)`
 #`set(TF_BAZEL_SRC_DIR “${CATKIN_DEVEL_PREFIX}/…/tensorflow-include-base” CACHE STRING “Path to the Tensorflow sources directory”)`
 Change compliling path in CMakeLists.txt in tensorflow_ros_cpp package. The sample is lised below.
-set(TF_BAZEL_LIBRARY "/home/haotian/installers/tensorflow/tensorflow-1.8.0/bazel-bin/tensorflow/libtensorflow_cc.so" CACHE STRING "Path to the bazel-compiled Tensorflow C++ library")
-set(TF_BAZEL_SRC_DIR "/home/haotian/installers/tensorflow/tensorflow-1.8.0" CACHE STRING "Path to the Tensorflow sources directory")
+#set(TF_BAZEL_LIBRARY "/home/haotian/installers/tensorflow/tensorflow-1.8.0/bazel-bin/tensorflow/libtensorflow_cc.so" CACHE STRING "Path to the bazel-compiled Tensorflow C++ library")
+#set(TF_BAZEL_SRC_DIR "/home/haotian/installers/tensorflow/tensorflow-1.8.0" CACHE STRING "Path to the Tensorflow sources directory")
 
 
 we need to source environment again

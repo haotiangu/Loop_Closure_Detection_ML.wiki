@@ -36,7 +36,8 @@ check gcc version by typing `gcc --version`
 
 then check gcc version again
 start to set up cuda and configure environment
-`sudo ./cuda_8.0.44_linux.run` replace older one with your cuda version.
+`sudo chmod a+x cuda_8.0.61_375.26_linux.run`
+`sudo ./cuda_8.0.61_375.26_linux.run` replace older one with your cuda version.
 Keep on typing enter key. 
 `Do you accept the previously read EULA?`
 `accept/decline/quit: accept`
@@ -57,7 +58,7 @@ Keep on typing enter key.
 `(y)es/(n)o/(q)uit: y`
 
 Declare environment variables
-`sudo getit ~/.bashrc`
+`sudo gedit ~/.bashrc`
 
 `export CUDA_HOME=/usr/local/cuda`
 

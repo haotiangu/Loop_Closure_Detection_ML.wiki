@@ -80,6 +80,14 @@ The installation of cuDNN is relatively simple, after decompression, copy the co
 `sudo chmod a+r /usr/local/cuda/include/cudnn.h`
 
 `sudo chmod a+r /usr/local/cuda/lib64/libcudnn*`
+
+After finishing configuration of cuda and cudnn, go to check the version in terminal.
+`nvcc --version`
+
+`cat /usr/local/cuda/version.txt`
+
+`cat /usr/local/cuda/include/cudnn.h | grep CUDNN_MAJOR -A 2`
+
 # 4: Install nccl
 Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/) for installation steps.Download NCCL source package from[NCCL github](https://github.com/cupy/cupy-release-tools), which has several open source nccl available which can not access from NVIDIA website.And put into the installer directory.
 ## 4.1: Extract the tar file

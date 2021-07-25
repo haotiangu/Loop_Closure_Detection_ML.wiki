@@ -101,6 +101,7 @@ Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-
 ## 4.2: Copy the extracted directory to /usr/local
 
 `$ sudo mkdir -p /usr/local/nccl-2.2`
+
 `$ sudo cp -vRf nccl_2.1.15-1+cuda9.1_x86_64/* /usr/local/nccl-2.2`
 ## 4.3: Add NCCL library into LD_LIBRARY_PATH
 `sudo gedit ~/.profile` 

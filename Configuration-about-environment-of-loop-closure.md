@@ -22,7 +22,9 @@ keep on typing no when confronting with yes or no choices.
 # 2: Set up cuda
 It is not necessary to downgrade the gcc version.
 Downgrade GCC version from 5 or higher to 4.8.
-check gcc version by typing `gcc --version`
+check gcc version by typing 
+
+`gcc --version`
 
 `cd /usr/bin`
 
@@ -73,6 +75,8 @@ If you want to use gpu to accelerate tensorflow, in addition to installing CUDA,
 `tar -xvf cudnn-8.0-linux-x64-v5.1.tgz`
 
 The installation of cuDNN is relatively simple, after decompression, copy the corresponding files to the corresponding CUDA directory.
+
+
 `sudo cp cuda/include/cudnn.h /usr/local/cuda/include/`
 
 `sudo cp cuda/lib64/libcudnn* /usr/local/cuda/lib64/`
@@ -82,6 +86,7 @@ The installation of cuDNN is relatively simple, after decompression, copy the co
 `sudo chmod a+r /usr/local/cuda/lib64/libcudnn*`
 
 After finishing configuration of cuda and cudnn, go to check the version in terminal.
+
 `nvcc --version`
 
 `cat /usr/local/cuda/version.txt`
@@ -91,6 +96,7 @@ After finishing configuration of cuda and cudnn, go to check the version in term
 # 4: Install nccl
 Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/) for installation steps.Download NCCL source package from[NCCL github](https://github.com/cupy/cupy-release-tools), which has several open source nccl available which can not access from NVIDIA website.And put into the installer directory.
 ## 4.1: Extract the tar file
+
 `tar -xvf nccl_2.1.15-1+cuda9.1_x86_64.txz`
 ## 4.2: Copy the extracted directory to /usr/local
 

@@ -94,7 +94,7 @@ After finishing configuration of cuda and cudnn, go to check the version in term
 `cat /usr/local/cuda/include/cudnn.h | grep CUDNN_MAJOR -A 2`
 
 # 4: Install nccl
-Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/) for installation steps.Download NCCL source package from[NCCL github](https://github.com/cupy/cupy-release-tools), which has several open source nccl available which can not access from NVIDIA website.And put into the installer directory.
+Install nccl refer to [this artical](https://tech.amikelive.com/node-735/how-to-install-nvidia-collective-communications-library-nccl-2-for-tensorflow-on-ubuntu-16-04/) for installation steps.Download NCCL source package from [NCCL github](https://github.com/cupy/cupy-release-tools), which has several open source nccl available which can not access from NVIDIA website.And put into the installer directory.
 ## 4.1: Extract the tar file
 
 `tar -xvf nccl_2.1.15-1+cuda9.1_x86_64.txz`

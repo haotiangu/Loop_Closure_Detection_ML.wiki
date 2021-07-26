@@ -38,8 +38,8 @@ check gcc version by typing
 
 then check gcc version again
 start to set up cuda and configure environment
-`sudo chmod a+x cuda_8.0.61_375.26_linux.run`
-`sudo ./cuda_8.0.61_375.26_linux.run` replace older one with your cuda version.
+`sudo chmod a+x cuda_9.0.176_384.81_linux.run`
+`sudo ./cuda_9.0.176_384.81_linux.run` replace older one with your cuda version.
 Keep on typing enter key. 
 `Do you accept the previously read EULA?`
 `accept/decline/quit: accept`
@@ -66,7 +66,7 @@ Declare environment variables
 
 `export PATH=$PATH:$CUDA_HOME/bin`
 
-`export LD_LIBRARY_PATH=/usr/local/cuda-8.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
+`export LD_LIBRARY_PATH=/usr/local/cuda-9.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}`
 
 and then `source ~/.bashrc`
 # 3: Install cuDNN
